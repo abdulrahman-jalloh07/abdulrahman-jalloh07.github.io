@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abdul Rahman Jalloh | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<script>
+/* =====================================================================
+   EDIT YOUR CONTENT HERE
+   Everything on the site comes from the lists below.
+   To add something: copy one { ... } entry, paste it under the last one,
+   and change the words. Keep the commas between entries.
+   To remove something: delete its whole { ... } entry.
+   ===================================================================== */
+
+const SITE = {
+  name:     "Abdul Rahman Jalloh",
+  tagline:  "Biochemistry Major · Computer Science Minor",
+  intro:    "I work where biology meets code: wet-lab techniques on one side, Python and bioinformatics tools on the other. I'm looking for research and internship opportunities in bioinformatics and biotech.",
+  email:    "your.email@example.com",                    // your email
+  github:   "https://github.com/abdulrahman-jalloh07",          // your GitHub profile link
+  linkedin: "https://www.linkedin.com/in/YOUR-LINKEDIN", // your LinkedIn link
+  photo:    "",   // upload a photo to the repo, then put its file name here, like "photo.jpg"
+  resume:   ""    // upload your resume to the repo, then put its file name here, like "resume.pdf"
+};
+
+const SKILLS = [
+  {
+    title: "Programming & Bioinformatics",
+    items: ["Python", "Java", "Biopython", "BLAST", "NCBI Databases"]
+  },
+  {
+    title: "Wet Lab",
+    items: ["SDS-PAGE", "Western Blotting", "Affinity Chromatography", "Bacterial Transformation", "Gel Electrophoresis", "Microbial Culturing", "Fermentation"]
+  },
+  {
+    title: "Languages",
+    items: ["English", "Krio", "Fulani"]
+  }
+];
+
+/* type can be "school", "soccer", or "work". It only changes the icon. */
+const HISTORY = [
+  {
+    dates: "Aug 2022 – May 2023",
+    title: "Jamestown",
+    place: "",
+    text:  "Started college here and spent my first year building a base in the sciences.",
+    type:  "school"
+  },
+  {
+    dates: "Aug 2023 – May 2024",
+    title: "North Iowa Area Community College (NIACC)",
+    place: "Mason City, IA",
+    text:  "Transferred to play college soccer while continuing my coursework.",
+    type:  "soccer"
+  },
+  {
+    dates: "Aug 2024 – Present",
+    title: "Baker University",
+    place: "Baldwin City, KS",
+    text:  "Biochemistry major. Coursework includes Genetics, Instrumental Chemistry, Physical Chemistry, Data Science, and Data Structures & Algorithms.",
+    type:  "school"
+  },
+  {
+    dates: "2025 Season",
+    title: "Baker Men's Soccer",
+    place: "Baldwin City, KS",
+    text:  "Won the conference championship and competed at the national tournament.",
+    type:  "soccer"
+  }
+];
+
+/* image: upload a screenshot or figure to the repo and put its file name here.
+   Leave it as "" to show a plain colored panel instead. */
+const PROJECTS = [
+  {
+    title: "Cancer Genomics Analysis",
+    description: "A bioinformatics analysis of cancer genomics data. [Add what data you used and what you found.]",
+    tags:  ["Python", "Biopython", "NCBI"],
+    image: "",
+    link:  "https://github.com/abdulrahman-jalloh07/cancer-genomics-analysis"
+  },
+  {
+    title: "Institutional Data Analysis",
+    description: "A data analysis project on institutional data. [Add the question you asked and what you found.]",
+    tags:  ["Python", "Statistics"],
+    image: "",
+    link:  "https://github.com/abdulrahman-jalloh07/institutional-data-analysis"
+  }
+];
+
+const CURRENT = [
+  {
+    title: "Research Interests",
+    items: ["Computational Genomics", "Single-Cell Omics", "Cancer Biomarkers", "Biostatistics", "Epigenomics"]
+  },
+  {
+    title: "Goals",
+    items: ["Graduate from Baker University, December 2026", "Research or internship role in bioinformatics or biotech"]
+  }
+];
+
+/* ======================= END OF CONTENT ============================ */
+</script>
+
+<style>
+  :root {
+    --bg: #0b1220;
+    --navy: #10203f;
+    --navy2: #172c56;
+    --text: #ffffff;
+    --muted: #a9b6cc;
+    --card: #ffffff;
+    --ink: #1c2433;
+    --accent: #4f8dfd;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: Inter, system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+  a { color: inherit; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+  .mono { font-family: "JetBrains Mono", monospace; }
+
+  /* Nav */
+  nav { position: sticky; top: 0; z-index: 20; background: rgba(11,18,32,.95); box-shadow: 0 2px 12px rgba(0,0,0,.4); }
+  nav .wrap { display: flex; justify-content: flex-end; gap: 26px; padding-top: 18px; padding-bottom: 18px; flex-wrap: wrap; }
+  nav a { text-decoration: none; font-size: 17px; }
+  nav a:hover { color: var(--accent); }
+
+  /* Hero */
+  header { position: relative; overflow: hidden; background: var(--navy); min-height: 78vh; display: flex; align-items: center; }
+  header svg.waves { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .hero { position: relative; display: flex; align-items: center; gap: 44px; flex-wrap: wrap; padding-top: 70px; padding-bottom: 70px; }
+  .photo { width: 190px; height: 190px; border-radius: 50%; object-fit: cover; border: 4px solid #fff; background: var(--navy2);
+           display: flex; align-items: center; justify-content: center; font-size: 60px; font-weight: 800; flex-shrink: 0; }
+  .hero h1 { font-size: clamp(40px, 8vw, 84px); font-weight: 800; line-height: 1.05; letter-spacing: -1px; }
+  .hero .tagline { font-size: clamp(18px, 2.5vw, 26px); margin-top: 14px; }
+  .hero .intro { max-width: 620px; margin-top: 16px; color: var(--muted); font-size: 17px; }
+  .socials { display: flex; gap: 12px; margin-top: 24px; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 10px 20px; border-radius: 8px; border: 1.5px solid #fff; text-decoration: none; font-weight: 500; }
+  .btn.solid { background: #fff; color: var(--navy); }
+  .btn:hover { opacity: .85; }
+
+  /* Sections */
+  section { padding: 90px 0 20px; }
+  h2 { font-size: clamp(30px, 4vw, 42px); font-weight: 800; margin-bottom: 36px; }
+
+  /* Skills + Current */
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 40px; }
+  .cols h3 { font-size: 22px; margin-bottom: 16px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag { font-family: "JetBrains Mono", monospace; font-size: 14px; background: #fff; color: var(--ink); padding: 5px 14px; border-radius: 999px; }
+  .cols ul { list-style: none; }
+  .cols li { margin-bottom: 12px; font-size: 17px; }
+  .cols li::before { content: "• "; }
+
+  /* Timeline */
+  .timeline { position: relative; padding: 10px 0; }
+  .timeline::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 4px; background: #fff; transform: translateX(-50%); }
+  .t-item { position: relative; display: grid; grid-template-columns: 1fr 90px 1fr; align-items: start; margin-bottom: 48px; }
+  .t-card { background: var(--card); color: var(--ink); border-radius: 6px; padding: 26px 28px; box-shadow: 0 4px 0 #cfd6e2; }
+  .t-card h3 { font-size: 22px; }
+  .t-card .place { font-weight: 700; margin-top: 8px; }
+  .t-card p { margin-top: 10px; }
+  .t-dot { width: 62px; height: 62px; border-radius: 50%; background: var(--accent); border: 4px solid #fff; margin: 0 auto;
+           display: flex; align-items: center; justify-content: center; position: relative; z-index: 1; }
+  .t-dot svg { width: 28px; height: 28px; fill: #fff; }
+  .t-date { font-family: "JetBrains Mono", monospace; color: var(--muted); padding-top: 18px; }
+  .t-item.left  .t-card { grid-column: 1; grid-row: 1; }
+  .t-item.left  .t-dot  { grid-column: 2; grid-row: 1; }
+  .t-item.left  .t-date { grid-column: 3; grid-row: 1; }
+  .t-item.right .t-date { grid-column: 1; grid-row: 1; text-align: right; }
+  .t-item.right .t-dot  { grid-column: 2; grid-row: 1; }
+  .t-item.right .t-card { grid-column: 3; grid-row: 1; }
+
+  /* Projects */
+  .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 48px 40px; }
+  .p-img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; display: block; }
+  .p-blank { background: linear-gradient(135deg, var(--navy2), var(--accent)); display: flex; align-items: center; justify-content: center;
+             font-size: 22px; font-weight: 700; text-align: center; padding: 20px; }
+  .project h3 { font-size: 26px; margin-top: 20px; }
+  .project p { color: #d5dcea; margin-top: 10px; font-size: 17px; }
+  .project .tags { margin-top: 14px; }
+  .project a.more { display: inline-block; margin-top: 14px; color: var(--accent); font-weight: 500; text-decoration: none; }
+  .project a.more:hover { text-decoration: underline; }
+
+  /* Contact */
+  .contact { text-align: center; padding-bottom: 90px; }
+  .contact p { color: var(--muted); margin-bottom: 24px; font-size: 17px; }
+  .contact .socials { justify-content: center; }
+  footer { border-top: 1px solid #1d2942; text-align: center; padding: 22px; color: var(--muted); font-size: 14px; }
+
+  @media (max-width: 760px) {
+    nav .wrap { justify-content: center; gap: 16px; }
+    nav a { font-size: 15px; }
+    .timeline::before { left: 31px; }
+    .t-item, .t-item.left, .t-item.right { grid-template-columns: 62px 1fr; column-gap: 18px; }
+    .t-item .t-dot  { grid-column: 1 !important; grid-row: 1 / span 2 !important; }
+    .t-item .t-date { grid-column: 2 !important; grid-row: 1 !important; text-align: left !important; padding-top: 0; margin-bottom: 8px; }
+    .t-item .t-card { grid-column: 2 !important; grid-row: 2 !important; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#skills">Skills</a>
+    <a href="#history">History</a>
+    <a href="#projects">Projects</a>
+    <a href="#current">Current</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<header>
+  <svg class="waves" viewBox="0 0 1440 800" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 520 C 300 380, 520 700, 900 470 S 1300 260, 1440 340 V800 H0 Z" fill="#ffffff" opacity=".04"/>
+    <path d="M0 640 C 260 520, 600 760, 960 560 S 1320 420, 1440 480 V800 H0 Z" fill="#ffffff" opacity=".05"/>
+    <path d="M700 0 C 620 240, 980 300, 1180 180 S 1400 60, 1440 120 V0 Z" fill="#ffffff" opacity=".05"/>
+    <path d="M0 0 C 120 220, 420 240, 560 60 L 600 0 Z" fill="#ffffff" opacity=".04"/>
+  </svg>
+  <div class="wrap hero" id="hero"></div>
+</header>
+
+<section id="skills"><div class="wrap">
+  <h2>Skills</h2>
+  <div class="cols" id="skills-list"></div>
+</div></section>
+
+<section id="history"><div class="wrap">
+  <h2>History</h2>
+  <div class="timeline" id="history-list"></div>
+</div></section>
+
+<section id="projects"><div class="wrap">
+  <h2>Projects</h2>
+  <div class="projects" id="projects-list"></div>
+</div></section>
+
+<section id="current"><div class="wrap">
+  <h2>Current &amp; Ongoing</h2>
+  <div class="cols" id="current-list"></div>
+</div></section>
+
+<section id="contact" class="contact"><div class="wrap">
+  <h2>Contact</h2>
+  <p>Open to research positions and internships. Feel free to reach out.</p>
+  <div class="socials" id="contact-links"></div>
+</div></section>
+
+<footer id="footer"></footer>
+
+<script>
+/* You don't need to edit anything below. This part builds the page from the lists at the top. */
+function esc(s) {
+  return String(s).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+  });
+}
+function tags(list) {
+  return '<div class="tags">' + list.map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join("") + '</div>';
+}
+function initials(name) {
+  var parts = name.trim().split(/\s+/);
+  return (parts[0][0] + (parts.length > 1 ? parts[parts.length - 1][0] : "")).toUpperCase();
+}
+function links() {
+  var out = "";
+  if (SITE.email)    out += '<a class="btn solid" href="mailto:' + esc(SITE.email) + '">Email</a>';
+  if (SITE.linkedin) out += '<a class="btn" target="_blank" rel="noopener" href="' + esc(SITE.linkedin) + '">LinkedIn</a>';
+  if (SITE.github)   out += '<a class="btn" target="_blank" rel="noopener" href="' + esc(SITE.github) + '">GitHub</a>';
+  if (SITE.resume)   out += '<a class="btn" target="_blank" rel="noopener" href="' + esc(SITE.resume) + '">Resume</a>';
+  return out;
+}
+
+var ICONS = {
+  school: '<svg viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zm-7 9.6V17c0 1.7 3.1 3 7 3s7-1.3 7-3v-4.4l-7 3.8-7-3.8z"/></svg>',
+  soccer: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="#fff" stroke-width="2"/><polygon points="12,7.5 16.3,10.6 14.6,15.6 9.4,15.6 7.7,10.6"/></svg>',
+  work:   '<svg viewBox="0 0 24 24"><path d="M9 3h6a2 2 0 0 1 2 2v2h3a2 2 0 0 1 2 2v3H2V9a2 2 0 0 1 2-2h3V5a2 2 0 0 1 2-2zm0 4h6V5H9v2zm-7 7h8v2h4v-2h8v5a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-5z"/></svg>'
+};
+
+document.getElementById("hero").innerHTML =
+  (SITE.photo
+    ? '<img class="photo" src="' + esc(SITE.photo) + '" alt="' + esc(SITE.name) + '">'
+    : '<div class="photo">' + esc(initials(SITE.name)) + '</div>') +
+  '<div><h1>' + esc(SITE.name) + '</h1>' +
+  '<p class="tagline">' + esc(SITE.tagline) + '</p>' +
+  '<p class="intro">' + esc(SITE.intro) + '</p>' +
+  '<div class="socials">' + links() + '</div></div>';
+
+document.getElementById("skills-list").innerHTML = SKILLS.map(function (s) {
+  return '<div><h3>' + esc(s.title) + '</h3>' + tags(s.items) + '</div>';
+}).join("");
+
+document.getElementById("history-list").innerHTML = HISTORY.map(function (h, i) {
+  return '<div class="t-item ' + (i % 2 === 0 ? "left" : "right") + '">' +
+    '<div class="t-card"><h3>' + esc(h.title) + '</h3>' +
+    (h.place ? '<div class="place">' + esc(h.place) + '</div>' : "") +
+    (h.text ? '<p>' + esc(h.text) + '</p>' : "") + '</div>' +
+    '<div class="t-dot">' + (ICONS[h.type] || ICONS.school) + '</div>' +
+    '<div class="t-date">' + esc(h.dates) + '</div></div>';
+}).join("");
+
+document.getElementById("projects-list").innerHTML = PROJECTS.map(function (p) {
+  return '<div class="project">' +
+    (p.image
+      ? '<img class="p-img" src="' + esc(p.image) + '" alt="' + esc(p.title) + '">'
+      : '<div class="p-img p-blank">' + esc(p.title) + '</div>') +
+    '<h3>' + esc(p.title) + '</h3><p>' + esc(p.description) + '</p>' +
+    (p.tags && p.tags.length ? tags(p.tags) : "") +
+    (p.link ? '<a class="more" target="_blank" rel="noopener" href="' + esc(p.link) + '">View on GitHub →</a>' : "") +
+    '</div>';
+}).join("");
+
+document.getElementById("current-list").innerHTML = CURRENT.map(function (c) {
+  return '<div><h3>' + esc(c.title) + '</h3><ul>' +
+    c.items.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join("") + '</ul></div>';
+}).join("");
+
+document.getElementById("contact-links").innerHTML = links();
+document.getElementById("footer").textContent = "© " + new Date().getFullYear() + " " + SITE.name;
+</script>
+
+</body>
+</html>
